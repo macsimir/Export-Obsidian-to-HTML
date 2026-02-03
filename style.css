@@ -1,0 +1,301 @@
+/* Obsidian-inspired Note Taking App */
+:root {
+    /* Obsidian-like dark theme colors */
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #202020;
+    --bg-tertiary: #2a2a2a;
+    --text-primary: #d4d4d4;
+    --text-secondary: #8a8a8a;
+    --text-tertiary: #5a5a5a;
+    --accent-primary: #7c6f64;
+    --accent-secondary: #a89984;
+    --accent-blue: #458588;
+    --accent-red: #cc241d;
+    --accent-green: #98971a;
+    --accent-yellow: #d79921;
+    --accent-purple: #b16286;
+    --border-color: #3a3a3a;
+    --border-radius: 6px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --transition: all 0.2s ease;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    --font-mono: 'SF Mono', 'Cascadia Code', 'Roboto Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+p {
+    margin: 0.8em 0; /* ← Это вертикальные отступы между параграфами */
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.7; /* ← Здесь можно добавить отдельный line-height для параграфов */
+}
+body {
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+/* Obsidian-style container */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 15% 50%, rgba(120, 119, 198, 0.03) 0%, transparent 20%),
+        radial-gradient(circle at 85% 30%, rgba(255, 119, 198, 0.03) 0%, transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(120, 219, 226, 0.03) 0%, transparent 20%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Main content wrapper - Obsidian style */
+body>*:not(script) {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 40px;
+}
+
+/* Headers - Obsidian style */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    margin-top: 1.2em;
+    margin-bottom: 0.5em;
+    color: var(--text-primary);
+    position: relative;
+    transition: var(--transition);
+}
+
+h1 {
+    font-size: 2.2em;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--accent-secondary);
+    margin-top: 0.8em;
+}
+
+/* Убраны префиксы # */
+h1::before {
+    content: none;
+}
+
+h2 {
+    font-size: 1.8em;
+    color: var(--accent-blue);
+}
+
+h2::before {
+    content: none;
+}
+
+h3 {
+    font-size: 1.5em;
+    color: var(--accent-green);
+}
+
+h3::before {
+    content: none;
+}
+
+h4 {
+    font-size: 1.3em;
+    color: var(--accent-purple);
+}
+
+h4::before {
+    content: none;
+}
+
+h5 {
+    font-size: 1.1em;
+    color: var(--accent-yellow);
+}
+
+h5::before {
+    content: none;
+}
+
+h6 {
+    font-size: 1em;
+    color: var(--accent-red);
+}
+
+h6::before {
+    content: none;
+}
+
+/* Paragraphs - уменьшены отступы */
+p {
+    margin: 0.8em 0;
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+/* Code blocks - Obsidian style */
+pre {
+    background-color: var(--bg-tertiary);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    margin: 1.2em 0;
+    overflow-x: auto;
+    border-left: 4px solid var(--accent-blue);
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+pre::before {
+    content: 'Code Block';
+    position: absolute;
+    top: 0;
+    right: 15px;
+    font-size: 0.7em;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+
+pre code {
+    color: var(--text-primary);
+    background-color: transparent;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Inline code */
+p code,
+li code {
+    background-color: var(--bg-tertiary);
+    color: var(--accent-yellow);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: var(--font-mono);
+    border: 1px solid var(--border-color);
+}
+
+/* Line breaks - уменьшены отступы */
+br {
+    display: block;
+    margin: 0.5em 0;
+    content: "";
+}
+
+/* Убраны hover эффекты для заголовков */
+/* pre:hover оставлен, так как он ненавязчивый */
+pre:hover {
+    border-left-color: var(--accent-green);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-secondary);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body>*:not(script) {
+        padding: 15px 20px;
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 1.8em;
+        margin-top: 0.6em;
+    }
+
+    h2 {
+        font-size: 1.5em;
+    }
+
+    h3 {
+        font-size: 1.3em;
+    }
+
+    pre {
+        padding: 14px;
+        font-size: 13px;
+        margin: 1em 0;
+    }
+
+    p {
+        margin: 0.6em 0;
+    }
+}
+
+/* Animation for headers */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Add subtle focus effects */
+:focus {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+/* Дополнительно уменьшаем отступы для первого элемента после заголовка */
+h1+p,
+h2+p,
+h3+p,
+h4+p,
+h5+p,
+h6+p {
+    margin-top: 0.4em;
+}
